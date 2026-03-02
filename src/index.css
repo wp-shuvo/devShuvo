@@ -97,4 +97,37 @@
   .glass {
     @apply bg-card/80 backdrop-blur-lg border border-border/50;
   }
+
+  /* Orbital Animation Utilities */
+  @keyframes orbit {
+    from { transform: rotate(0deg) translateX(120px) rotate(0deg); }
+    to { transform: rotate(360deg) translateX(120px) rotate(-360deg); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(168, 85, 247, 0.2); border-color: rgba(168, 85, 247, 0.2); }
+    50% { box-shadow: 0 0 40px rgba(168, 85, 247, 0.4); border-color: rgba(168, 85, 247, 0.5); }
+  }
+
+  .animate-orbit {
+    animation: orbit 15s linear infinite;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .profile-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+
+  .icon-glow-node { filter: drop-shadow(0 0 8px rgba(131, 205, 41, 0.6)); }
+  .icon-glow-react { filter: drop-shadow(0 0 8px rgba(97, 218, 251, 0.6)); }
+  .icon-glow-express { filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.4)); }
+  .icon-glow-next { filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8)); }
 }
